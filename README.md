@@ -4,7 +4,9 @@
 
 Download and Install [Ollama](https://ollama.com).
 
-Current <model_name>: phi4:latest
+<model_name> for SQL generation: ministral-3:3b
+<br>
+<model_name> for assumptions revealing: phi4:14b
 
 Pull the model.
 ```
@@ -41,7 +43,3 @@ python .\silent_assumption_revealer.py
 Every NL2SQL system must resolve ambiguity to produce a SQL query. When a natural language question is underspecified, the system makes an interpretive choice — it picks one reading and proceeds. The resulting SQL may be syntactically correct and executable, yet semantically wrong: it answers a question the user never asked.
 
 The problem is not that systems make these choices. The problem is that they make them silently. The user sees a SQL query and a result, with no indication of which assumptions were made or what the query would have looked like under a different interpretation. This opacity makes it impossible for the user to detect misalignment, and difficult for researchers to study it systematically.
-
-## Future Tasks
-
-Be aware that currently I am using the first best model I found and that the schema is very small. Both the model and schema will and can change in the future. Additionally the prompts can change at any time.
